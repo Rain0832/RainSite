@@ -2,7 +2,7 @@
 
 这是 Rain 的个人静态博客，在线地址：
 
-<https://rainsite.icu/>
+<https://rain0832.icu/>
 
 站点使用 Hugo 和 PaperMod 构建，部署在 Cloudflare Worker Static Assets。博客主要记录：
 
