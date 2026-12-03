@@ -6,3 +6,4 @@ static/videos/
 .env
 .env.*
 .wrangler/
+/.mcp.json
