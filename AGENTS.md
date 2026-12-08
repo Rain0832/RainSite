@@ -67,8 +67,10 @@ marketing copy or generic AI prose.
   only the smallest change needed for readability.
 - Never silently change factual claims, numbers, names, dates, or the author's
   assessment. If a fact is uncertain, preserve the uncertainty or flag it.
-- Before editing, read the whole post. After editing, check that it still
-  reads like the author wrote it.
+- Before editing, read the whole post. After editing, read it through again
+  and check grammar, word choice, punctuation, paragraph flow, and consistency
+  with the surrounding context. Fix clear errors, but leave understandable
+  sentences alone when a rewrite would change the author's voice or meaning.
 
 ## Media Handling
 
