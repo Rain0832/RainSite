@@ -82,6 +82,11 @@ marketing copy or generic AI prose.
 
 ## Verification and Publishing
 
+For each new post, use a descriptive slug directory
+(`content/posts/YYYY/post-slug/index.md`), not a date-only Markdown filename.
+Set the publication date and `draft` status explicitly. If a published post is
+renamed, add an alias for its old URL so existing links continue to work.
+
 Run the smallest relevant checks after content changes:
 
 ```bash
@@ -90,7 +95,6 @@ git diff --check
 ```
 
 Confirm every referenced image exists under `static/`, then remove generated
-`public/` and `.hugo_build.lock` files before committing. Review the diff to
-make sure unrelated user edits were preserved. Commit related content changes
-in one focused commit and push to `origin/main` only when the user asks to
-publish.
+`public/` and `.hugo_build.lock` files. Review the rendered post and Git diff,
+and stage only the post and its related assets. Commit related content changes
+in one focused commit. Push to `origin/main` only when the user asks to publish.

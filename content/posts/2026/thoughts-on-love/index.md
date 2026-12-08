@@ -3,6 +3,7 @@ title: "浅谈恋爱观"
 date: 2026-12-08T00:00:00+08:00
 tags: ["思考", "恋爱"]
 categories: ["thoughts"]
+aliases: ["/posts/2026/12-08/"]
 draft: false
 ---
 
