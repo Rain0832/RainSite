@@ -1,0 +1,63 @@
+name: Deploy to Aliyun
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-aliyun
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Hugo Extended
+        run: |
+          HUGO_VERSION="0.146.0"
+          curl -fsSL -o /tmp/hugo.deb "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i /tmp/hugo.deb
+          rm -f /tmp/hugo.deb
+          hugo version
+
+      - name: Build site
+        run: hugo --minify
+
+      - name: Sync public/ to Aliyun server
+        env:
+          ALIYUN_HOST: ${{ secrets.ALIYUN_HOST }}
+          ALIYUN_USER: ${{ secrets.ALIYUN_USER }}
+          ALIYUN_SSH_KEY: ${{ secrets.ALIYUN_SSH_KEY }}
+          ALIYUN_PORT: ${{ secrets.ALIYUN_PORT }}
+          ALIYUN_TARGET_DIR: ${{ secrets.ALIYUN_TARGET_DIR }}
+        run: |
+          if [ -z "${ALIYUN_HOST}" ]; then
+            echo "::notice::ALIYUN_HOST secret is not set yet; skipping Aliyun rsync deploy."
+            exit 0
+          fi
+          if [ -z "${ALIYUN_USER}" ] || [ -z "${ALIYUN_SSH_KEY}" ]; then
+            echo "::error::ALIYUN_USER and ALIYUN_SSH_KEY secrets must be set alongside ALIYUN_HOST."
+            exit 1
+          fi
+
+          PORT="${ALIYUN_PORT:-22}"
+          TARGET_DIR="${ALIYUN_TARGET_DIR:-/var/www/rainsite}"
+
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${ALIYUN_SSH_KEY}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          SSH_OPTS="-i ~/.ssh/deploy_key -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+          ssh ${SSH_OPTS} "${ALIYUN_USER}@${ALIYUN_HOST}" "mkdir -p '${TARGET_DIR}'"
+          rsync -az --delete -e "ssh ${SSH_OPTS}" public/ "${ALIYUN_USER}@${ALIYUN_HOST}:${TARGET_DIR}/"
+
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
