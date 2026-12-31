@@ -48,7 +48,7 @@ jobs:
           fi
 
           PORT="${ALIYUN_PORT:-22}"
-          TARGET_DIR="${ALIYUN_TARGET_DIR:-/var/www/rainsite}"
+          TARGET_DIR="${ALIYUN_TARGET_DIR:-/srv/sites/rainsite}"
 
           install -m 700 -d ~/.ssh
           printf '%s\n' "${ALIYUN_SSH_KEY}" > ~/.ssh/deploy_key
@@ -56,7 +56,7 @@ jobs:
 
           SSH_OPTS="-i ~/.ssh/deploy_key -p ${PORT} -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
           ssh ${SSH_OPTS} "${ALIYUN_USER}@${ALIYUN_HOST}" "mkdir -p '${TARGET_DIR}'"
-          rsync -az --delete -e "ssh ${SSH_OPTS}" public/ "${ALIYUN_USER}@${ALIYUN_HOST}:${TARGET_DIR}/"
+          rsync -az --delete --chown=www-data:www-data -e "ssh ${SSH_OPTS}" public/ "${ALIYUN_USER}@${ALIYUN_HOST}:${TARGET_DIR}/"
 
       - name: Clean up SSH key
         if: always()
