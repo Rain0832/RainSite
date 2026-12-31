@@ -1,6 +1,6 @@
 baseURL = "https://rain0832.icu/"
 languageCode = "zh-cn"
-title = "个人学习记录"
+title = "Rain 的博客"
 theme = "PaperMod"
 enableRobotsTXT = true
 
@@ -8,7 +8,7 @@ enableRobotsTXT = true
 unsafe = true
 
 [params.homeInfoParams]
-Title = "个人学习记录"
+Title = "Rain 的博客"
 Content = "这里记录技术实践、日常生活和一路上的思考。技术文章会整理项目与学习，生活栏目则像一本持续更新的日记。"
 
 [params.footer]
